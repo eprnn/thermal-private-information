@@ -1,0 +1,171 @@
+\documentclass[11pt]{article}
+\usepackage{research-paper}
+\newtheorem{theorem}{Theorem}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\hypersetup{pdftitle={Positive one-use private information at zero one-use coherent information in a thermal qubit channel},pdfauthor={Erno Pirinen}}
+\begin{document}
+\ResearchTitle{Positive one-use private information at zero one-use coherent information in a thermal qubit channel}{}{Erno Pirinen}{2 December 2026}
+\begin{abstract}
+For a qubit undergoing generalized amplitude damping with total relaxation \(49/100\) and equilibrium excited population \(1/100\), two equiprobable diagonal mixed signals have private information greater than \(0.00212\) bits per use against the full Stinespring environment. At the same channel, the maximum forward coherent information over all qubit inputs is zero. We prove the latter by reducing the entropy difference to a log-determinant integral and certifying four interval bounds that cover all inputs, including the approach to pure states. The result gives a lower bound on unassisted private capacity through the private coding theorem. The regularized quantum capacity remains unresolved here.
+\end{abstract}
+
+\section{Channel and one-use quantities}
+
+Earlier numerical work identifies a region of vanishing forward coherent information for the qubit thermal attenuator~\cite[Fig.~6(a)]{reverse}. Mixed binary signals can nevertheless carry private information, as demonstrated for the dephrasure channel with an erasure flag at the receiver~\cite[Sec.~VII]{dephrasure}. Here we certify both properties at a single point for the bare thermal qubit channel.
+
+Use \(p\) for the total relaxation probability in one use and \(\nu\) for the equilibrium excited population. In the ground and excited basis \(\{|0\rangle,|1\rangle\}\), set
+\[
+ \eta=1-p,\qquad D=p(1-\nu),\qquad U=p\nu.
+\]
+The channel \(\mathcal A_{p,\nu}\) and its complement are specified by
+\begin{align}
+ K_0&=\sqrt{1-\nu}\,\diag(1,\sqrt\eta),&
+ K_1&=\sqrt D\,|0\rangle\langle1|,\nonumber\\
+ K_2&=\sqrt{\nu}\,\diag(\sqrt\eta,1),&
+ K_3&=\sqrt U\,|1\rangle\langle0|,\label{eq:kraus}\\
+ B(\rho)&=\sum_{j=0}^3K_j\rho K_j^\dagger,&
+ E(\rho)_{ij}&=\tr(K_i\rho K_j^\dagger).\label{eq:full}
+\end{align}
+For \(\rho=\begin{pmatrix}1-x&z\\\bar z&x\end{pmatrix}\), Bob's single output qubit has excited population \(U+\eta x\) and coherence \(\sqrt\eta\,z\). Eve receives the full four-dimensional output of the complementary channel defined by the isometry \(V=\sum_j K_j\otimes |j\rangle\). In the thermal interaction picture her systems are the outgoing bath qubit and its purifier. Equation~\eqref{eq:full} retains the cross terms between the two thermal branches. The operational rate concerns independent uses of this channel with fresh baths and private local randomness at the sender.
+
+Write \(f(\rho)=S(B(\rho))-S(E(\rho))\), with entropy in bits. For a finite ensemble \(\mathcal E=\{w_i,\rho_i\}\), let \(\bar\rho=\sum_i w_i\rho_i\). Its private information is the difference of the receiver and environment Holevo informations,
+\begin{equation}
+ \chi_B(\mathcal E)-\chi_E(\mathcal E)
+ =f(\bar\rho)-\sum_i w_i f(\rho_i).
+ \label{eq:jensen}
+\end{equation}
+Let \(P^{(1)}\) be the supremum of this difference over such ensembles, and let \(Q^{(1)}=\max_\rho f(\rho)\). The output of \(V\) on a pure input is a pure bipartite state, so \(f\) vanishes there. For pure-state ensembles the right-hand side of Eq.~\eqref{eq:jensen} therefore reduces to \(f(\bar\rho)\). Maximizing over pure-state ensembles gives exactly \(Q^{(1)}\), since every average state admits a pure-state decomposition.
+
+\begin{theorem}\label{thm:main}
+For \(p=49/100\) and \(\nu=1/100\), choose the two diagonal inputs with excited populations \(9/100\) and \(91/100\), each with probability \(1/2\). Their private information gives \(P^{(1)}>0.0021217371697\) bits per use. For every mixed qubit input,
+\[
+ S(E(\rho))-S(B(\rho))>\frac{\det\rho}{1000\ln 2}.
+\]
+Consequently \(Q^{(1)}=0\), attained on every pure input.
+\end{theorem}
+The operating point lies below the exact antidegradability threshold \(p=1/2\)~\cite[Prop.~2]{khatri}.
+
+\section{Binary mixed signals}
+
+Alice uses her private randomness to flip an equiprobable classical bit with probability \(9/100\) and prepares the energy eigenstate specified by the resulting bit. The original bit labels the ensemble, and the flip outcome stays with Alice. Bob and Eve receive the average states conditional on the original bit. Bob's two conditional states commute. For a diagonal input with excited population \(x\), Eve's spectrum consists of the two jump weights \(Dx\) and \(U(1-x)\) and the two eigenvalues of the block on Kraus labels \(0,2\),
+\begin{equation}
+ M_x=\begin{pmatrix}
+  (1-\nu)(1-x+\eta x)&\sqrt{\nu(1-\nu)\eta}\\
+  \sqrt{\nu(1-\nu)\eta}&\nu(\eta(1-x)+x)
+ \end{pmatrix}.
+ \label{eq:block}
+\end{equation}
+Writing \(s=Dx+U(1-x)\) and \(k=DU\), the block has trace \(1-s\) and determinant \(kx(1-x)\). Its trace plus the jump weights gives one. In particular Eve's spectrum accounts for the off-diagonal matrix entry in Eq.~\eqref{eq:block}.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{c r r r}
+\hline
+\(x\) & \(S(B)\) & \(S(E)\) & \(f(\rho)\)\\
+\hline
+\(9/100\)  & \(0.28978562863533\) & \(0.30256295548453\) & \(-0.01277732684920\)\\
+\(91/100\) & \(0.99722536091537\) & \(0.99948210363551\) & \(-0.00225674272014\)\\
+\(1/2\)    & \(0.82659543363268\) & \(0.83199073124762\) & \(-0.00539529761494\)\\
+\hline
+\end{tabular}
+\caption{Entropies and coherent information in bits for the two mixed signals and their mean at \((p,\nu)=(49/100,1/100)\). Decimals are rounded for display.}
+\label{tab:witness}
+\end{table}
+
+The mean has negative coherent information, but it lies above the chord between the two signals in Table~\ref{tab:witness}. Bob's Holevo information is about \(0.18308993885733\) bits and Eve's is about \(0.18096820168760\) bits. Their difference lies strictly between the rational decimals \(0.0021217371697\) and \(0.0021217371698\). We obtain the enclosure by evaluating the two Bob eigenvalues and all four Eve eigenvalues with outward ball arithmetic and summing \(-t\ln(t)/\ln(2)\), with \(0\ln 0=0\). In the block calculation the lower eigenvalue can be evaluated as the determinant divided by the upper eigenvalue. We compare the enclosed gap directly with the rational bounds before rounding the displayed entropies.
+
+With \(p=1/2\) and all other choices fixed, the gap lies between \(-0.0076080082622\) and \(-0.0076080082621\) bits. At this threshold Eve can simulate Bob's output by a quantum channel, so data processing makes every private-information difference nonpositive~\cite[Prop.~2]{khatri}. At \(p=49/100\), assigning the mean state to both labels gives zero exactly. Using instead the equiprobable pure ground and excited states gives the negative coherent information of the mean in Table~\ref{tab:witness}. These controls fix the entropy subtraction and distinguish the mixed ensemble from its underlying pure alphabet.
+
+\section{A forward coherent-information bound for all inputs}\label{sec:all-inputs}
+
+Put \(\delta=\det\rho=x(1-x)-|z|^2\) and \(d=\det B(\rho)\). Direct substitution into the receiver matrix gives
+\begin{equation}
+ d=p\nu(1-\nu)+\eta p(x-\nu)^2+\eta\delta
+   \in\left[\frac{4851}{10^6},\frac14\right].
+ \label{eq:range}
+\end{equation}
+The upper endpoint follows from positivity and trace one. We allow \(d\) and \(\delta\) to range independently over the indicated determinant intervals, with \(0\le\delta\le1/4\).
+
+Let \(e_j(E)\) denote the elementary symmetric polynomial of degree \(j\) in the four eigenvalues of \(E\). At the channel of the theorem, define \(a=\eta^2-D^2-U^2=2475398/10^8\) and \(k=DU=237699/10^8\). We use
+\begin{equation}
+ e_2(E)-d=-a\delta,\qquad e_3(E)=k\delta,\qquad e_4(E)\ge0 .
+ \label{eq:coeff}
+\end{equation}
+To verify the first two relations, conjugate the input by \(\diag(1,e^{i\theta})\) to make \(z\) real. The Kraus operators transform covariantly under this phase rotation, each up to a phase, so the two output spectra are unchanged. At fixed \(x\), both \(e_2(E)-d\) and \(e_3(E)\) are polynomials of degree at most three in the real \(z\), since the entries in Eq.~\eqref{eq:full} are affine in \(z\). Changing the sign of \(z\) conjugates the environment by \(\diag(1,-1,1,-1)\), and \(d\) is even. Each polynomial is therefore affine in \(z^2\). At the pure boundary \(z^2=x(1-x)\), both expressions vanish by equality of the nonzero spectra of \(B\) and \(E\). At \(z=0\), Eq.~\eqref{eq:block} gives \(e_2(E)=s(1-s)+2kx(1-x)\) and \(e_3(E)=kx(1-x)\). Here \(s(1-s)-d=[(D-U)^2-\eta^2]x(1-x)\). Interpolation gives Eq.~\eqref{eq:coeff} for \(0<x<1\). The two endpoints of the population interval are pure. Positivity of \(E\) gives the final inequality.
+
+For the remainder of the proof work with entropy in nats, denoted \(S_{\mathrm n}\). Padding the receiver spectrum with two zeros gives
+\begin{equation}
+ S_{\mathrm n}(E)-S_{\mathrm n}(B)=
+ \int_0^\infty \ln\!\frac{\det(u I_4+E)}{u^2\det(u I_2+B)}\,du.
+ \label{eq:logdet}
+\end{equation}
+To check the identity, integrate each eigenvalue term \(\ln(u+\lambda)\) on a truncated interval. Its antiderivative is \((u+\lambda)\ln(u+\lambda)-(u+\lambda)\). The common dimension cancels the leading \(u\ln u-u\) terms at infinity, and the common trace cancels the \(\ln u\) terms. At zero the endpoint gives the entropy difference with the continuous \(0\ln 0\) convention.
+
+Set \(q_d(u)=u^2+u+d\), \(T=1/4\), and \(u_*=k/a=237699/2475398\). Expanding the determinants in Eq.~\eqref{eq:logdet}, using Eq.~\eqref{eq:coeff}, and dropping \(e_4(E)\) gives the lower integrand
+\[
+ \ln\!\left(1+\frac{\delta(k/u-a)}{q_d(u)}\right).
+\]
+Its argument is at least one for \(u\le u_*\). For \(u>u_*\), the numerator after combining fractions is at least \(q_d(u)-Ta>u_*-Ta>0\). The lower integrand is concave in \(\delta\) and zero at \(\delta=0\). It is therefore at least \(\delta/T\) times its value at \(T\). Define
+\[
+ L_d(u)=\ln\!\left(1+\frac{T(k/u-a)}{q_d(u)}\right).
+\]
+For \(u<u_*\), \(L_d\) decreases with \(d\), and for \(u>u_*\) it increases. Thus for every \(d\in[d_-,d_+]\),
+\begin{equation}
+ S_{\mathrm n}(E)-S_{\mathrm n}(B)\ \ge\ \frac{\delta}{T}\,J(d_-,d_+),\qquad
+ J(d_-,d_+)=\int_0^{u_*}L_{d_+}(u)\,du+
+                  \int_{u_*}^{\infty}L_{d_-}(u)\,du .
+ \label{eq:bound}
+\end{equation}
+The integrals converge since \(L_d\) has at most a logarithmic singularity at zero and is \(O(u^{-2})\) at infinity.
+
+\section{Rational intervals and the strict floor}
+
+For each interval endpoint \(d\), the exponential of \(L_d(u)\) is
+\[
+ \frac{u^3+u^2+(d-Ta)u+Tk}{u(u^2+u+d)}.
+\]
+Write the numerator factors as \(u+\lambda_j\), where the \(\lambda_j\) are the roots of \(\lambda^3-\lambda^2+(d-Ta)\lambda-Tk=0\). The denominator factors are \(u+\beta_j\), with \(\beta_j=0,(1\pm\sqrt{1-4d})/2\). The numerator is positive for \(u>0\) by the preceding argument and equals \(Tk>0\) at zero. Thus no real \(\lambda_j\) is nonpositive. Complex roots occur in conjugate pairs. With \(g(w)=w\log w\) on the principal branch and \(g(0)=0\), put
+\[
+ F_d(u)=\Re\sum_{j=1}^3\bigl[g(u+\lambda_j)-g(u+\beta_j)\bigr].
+\]
+The real part of each complex logarithm is the logarithm of its modulus. The products are positive on \(u>0\), so \(F_d'=L_d\). The degrees and sums of the roots of the two products agree. Expanding \(g(u+w)\) for fixed \(w\) as \(u\to\infty\) then gives \(F_d(\infty)=0\). Consequently the only evaluations are
+\[
+ J(d_-,d_+)=F_{d_+}(u_*)-F_{d_+}(0)-F_{d_-}(u_*).
+\]
+We enclose the three numerator roots using the companion matrix of the exact rational cubic and evaluate the denominator factors with outward square-root bounds, treating the repeated factor at \(d=1/4\) exactly. Acb encloses the root and logarithm evaluations at 256-bit working precision via Python-FLINT 0.9.0~\cite{arb}. Each nonzero logarithm input ball is required to lie in the open right half-plane or avoid the real axis. The computation checks a strict comparison of the resulting ball with \(1/4000\), as an exact rational floor. Table~\ref{tab:floor} gives the complete partition and conservative decimal floors. The argument bounds a continuum using monotonicity on each interval and concavity in \(\delta\).
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{c c c}
+\hline
+\(d_-\)&\(d_+\)& Strict lower bound for \(J\) (nats)\\
+\hline
+\(4851/1000000\)&\(254851/2000000\)&\(0.0033747509346\)\\
+\(254851/2000000\)&\(754851/4000000\)&\(0.0016409378373\)\\
+\(754851/4000000\)&\(1754851/8000000\)&\(0.0010599284507\)\\
+\(1754851/8000000\)&\(1/4\)&\(0.0004210099418\)\\
+\hline
+\end{tabular}
+\caption{Outward-rounded floors for the integral comparisons in Eq.~\eqref{eq:bound}. All four exceed \(1/4000\).}
+\label{tab:floor}
+\end{table}
+
+For every \(\delta>0\), Eq.~\eqref{eq:bound} and \(1/T=4\) give \(S_{\mathrm n}(E)-S_{\mathrm n}(B)>\delta/1000\) nats. At \(\delta=0\) the isometry gives equality directly. Dividing by \(\ln 2\) proves the forward bound in Theorem~\ref{thm:main}.
+
+\section{Relation to earlier results and scope}
+
+García-Patrón et al.\ consider the same thermal qubit map with parameters \((\eta,\alpha)=(1-p,\nu)\), purify the bath, and compute the four-eigenvalue reference-output entropy~\cite[arXiv Fig.~5 and Eqs.~(10)--(13)]{reverse}. Their Fig.~6(a) gives qualitative evidence for a forward zero region near this operating point. In the arXiv appendix they use a numerical search to classify additional stationary points for non-diagonal inputs at finite temperature. Khatri, Sharma and Wilde cite that work for the diagonal optimization formula used in their capacity analysis, which also gives upper bounds on unassisted private capacity~\cite[Sec.~VII, Eq.~(177) and Fig.~6]{khatri}. Rosati, Mari and Giovannetti also describe numerical diagonal optimality for the bare channel and derive an upper bound via a degradable extension with the bath purifier sent to the receiver~\cite[Eqs.~(17), (22)--(27)]{rosati}. The bound in Sec.~\ref{sec:all-inputs} uses the full complement and gives a strict certificate for all mixed inputs at this point. It also covers inputs arbitrarily close to the pure boundary.
+
+Watanabe's comparison orders relate pure and mixed ensembles to the sign and curvature of coherent information~\cite[Sec.~II and Prop.~3]{watanabe}. In the one-use comparison for the complementary channel, Eve has at least as much Holevo information as Bob for every pure-state ensemble, while the exhibited mixed ensemble gives Bob the advantage. The regularized versions of these comparisons quantify over all blocklengths. Hirche and Leditzky give capacity bounds in terms of the complement~\cite[Sec.~2]{hirche}. The sufficient separation criterion of Watanabe's Proposition~2, restated in their Corollary~2.5, requires a full-rank maximizer of the forward coherent information. Here every maximizer is pure.
+
+Noisy preprocessing of a binary signal is an established privacy mechanism~\cite{renes}. The dephrasure construction uses two equiprobable mixed states with interchanged weights~\cite[Sec.~VII, Eq.~(16) and Fig.~3]{dephrasure}. The present certificate pairs a quantitative witness of this type with an all-input forward sign bound at the specified thermal qubit channel.
+
+The private coding theorem makes \(0.0021217371697\) bits per use an achievable unassisted asymptotic private rate over independent channel uses~\cite[Thm.~1]{devetak}. The maximum coherent information proved here is for one use. The regularized quantum capacity involves entangled inputs across arbitrarily many independent uses. Coherent-information superadditivity is known at other parameters of this channel family~\cite[Sec.~4.1]{bausch}. We neither evaluate that regularized capacity at the stated point nor optimize the private information over ensembles.
+
+\input{verification}
+
+\ResearchDisclosure
+Erno Pirinen directed the research. OpenAI GPT-6.2 Astra coordinated the analysis and manuscript. Anthropic Claude Opus 5.5 proposed the research question and independently verified the determinant proof. Anthropic Claude Fable 5.2 proposed the specific mixed-state witness. Google Gemini 4 Neon independently verified the witness and examined the relevant literature. OpenAI GPT-6.2 Sol assisted with execution, verification, source review and drafting.
+\input{references}
+\end{document}

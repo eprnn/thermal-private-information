@@ -1,0 +1,49 @@
+% Frozen numeric excerpts for replay when the manuscript source is absent.
+\begin{abstract}
+For a qubit undergoing generalized amplitude damping with total relaxation \(49/100\) and equilibrium excited population \(1/100\), two equiprobable diagonal mixed signals have private information greater than \(0.00212\) bits per use against the full Stinespring environment. At the same channel, the maximum forward coherent information over all qubit inputs is zero. We prove the latter by reducing the entropy difference to a log-determinant integral and certifying four interval bounds that cover all inputs, including the approach to pure states. The result gives a lower bound on unassisted private capacity through the private coding theorem. The regularized quantum capacity remains unresolved here.
+\end{abstract}
+
+\begin{theorem}\label{thm:main}
+For \(p=49/100\) and \(\nu=1/100\), choose the two diagonal inputs with excited populations \(9/100\) and \(91/100\), each with probability \(1/2\). Their private information gives \(P^{(1)}>0.0021217371697\) bits per use. For every mixed qubit input,
+\[
+ S(E(\rho))-S(B(\rho))>\frac{\det\rho}{1000\ln 2}.
+\]
+Consequently \(Q^{(1)}=0\), attained on every pure input.
+\end{theorem}
+
+The mean has negative coherent information, but it lies above the chord between the two signals in Table~\ref{tab:witness}. Bob's Holevo information is about \(0.18308993885733\) bits and Eve's is about \(0.18096820168760\) bits. Their difference lies strictly between the rational decimals \(0.0021217371697\) and \(0.0021217371698\). We obtain the enclosure by evaluating the two Bob eigenvalues and all four Eve eigenvalues with outward ball arithmetic and summing \(-t\ln(t)/\ln(2)\), with \(0\ln 0=0\). In the block calculation the lower eigenvalue can be evaluated as the determinant divided by the upper eigenvalue. We compare the enclosed gap directly with the rational bounds before rounding the displayed entropies.
+
+With \(p=1/2\) and all other choices fixed, the gap lies between \(-0.0076080082622\) and \(-0.0076080082621\) bits. At this threshold Eve can simulate Bob's output by a quantum channel, so data processing makes every private-information difference nonpositive~\cite[Prop.~2]{khatri}. At \(p=49/100\), assigning the mean state to both labels gives zero exactly. Using instead the equiprobable pure ground and excited states gives the negative coherent information of the mean in Table~\ref{tab:witness}. These controls fix the entropy subtraction and distinguish the mixed ensemble from its underlying pure alphabet.
+
+For every \(\delta>0\), Eq.~\eqref{eq:bound} and \(1/T=4\) give \(S_{\mathrm n}(E)-S_{\mathrm n}(B)>\delta/1000\) nats. At \(\delta=0\) the isometry gives equality directly. Dividing by \(\ln 2\) proves the forward bound in Theorem~\ref{thm:main}.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{c r r r}
+\hline
+\(x\) & \(S(B)\) & \(S(E)\) & \(f(\rho)\)\\
+\hline
+\(9/100\)  & \(0.28978562863533\) & \(0.30256295548453\) & \(-0.01277732684920\)\\
+\(91/100\) & \(0.99722536091537\) & \(0.99948210363551\) & \(-0.00225674272014\)\\
+\(1/2\)    & \(0.82659543363268\) & \(0.83199073124762\) & \(-0.00539529761494\)\\
+\hline
+\end{tabular}
+\caption{Entropies and coherent information in bits for the two mixed signals and their mean at \((p,\nu)=(49/100,1/100)\). Decimals are rounded for display.}
+\label{tab:witness}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{c c c}
+\hline
+\(d_-\)&\(d_+\)& Strict lower bound for \(J\) (nats)\\
+\hline
+\(4851/1000000\)&\(254851/2000000\)&\(0.0033747509346\)\\
+\(254851/2000000\)&\(754851/4000000\)&\(0.0016409378373\)\\
+\(754851/4000000\)&\(1754851/8000000\)&\(0.0010599284507\)\\
+\(1754851/8000000\)&\(1/4\)&\(0.0004210099418\)\\
+\hline
+\end{tabular}
+\caption{Outward-rounded floors for the integral comparisons in Eq.~\eqref{eq:bound}. All four exceed \(1/4000\).}
+\label{tab:floor}
+\end{table}

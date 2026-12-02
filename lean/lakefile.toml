@@ -1,0 +1,27 @@
+name = "thermal_private_information"
+version = "0.1.0"
+defaultTargets = ["PrivacyChannel", "PrivacyWitness", "PrivacyReduction", "PrivacySpectra", "PrivacyEntropyIntegral", "PrivacyPhysical"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+
+[[lean_lib]]
+name = "PrivacyChannel"
+
+[[lean_lib]]
+name = "PrivacyWitness"
+
+[[lean_lib]]
+name = "PrivacyReduction"
+
+[[lean_lib]]
+name = "PrivacySpectra"
+
+
+[[lean_lib]]
+name = "PrivacyEntropyIntegral"
+
+[[lean_lib]]
+name = "PrivacyPhysical"

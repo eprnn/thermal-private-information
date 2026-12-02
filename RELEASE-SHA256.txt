@@ -1,0 +1,2 @@
+16b54eb0d9a81dc51fcb0f421502c57fa86ddb1eb498bf4b1d1c11774e4664a1  thermal-private-information-source-and-checks.zip
+5a008eebe32bf09c40219fd2105c141e444ad5fc9059191083d26b1fdcb32620  thermal-private-information.pdf

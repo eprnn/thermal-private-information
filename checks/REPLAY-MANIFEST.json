@@ -1,0 +1,46 @@
+{
+  "files": {
+    "arb-first/CERTIFICATE.json": {
+      "original_sha256": "001b13e8b14a3498e91b064a3d2d69bc14b898e987f4ebc1ded8f92bfc32dca9",
+      "reader_sha256": "6f722d9f400b0acf77500a613a6d3dc49acb8ef0c57d524e7f3303669b70b044"
+    },
+    "arb-first/OUTPUT.txt": {
+      "original_sha256": "149deef37883b45169a58bac391b0fcc923dbfc5e64b25cf1184d55b32d19ae4",
+      "reader_sha256": "cdca5ce1279baf38870daa248a662b167b7c3e80531c4a85afd55e2115e284db"
+    },
+    "arb-first/replay.py": {
+      "original_sha256": "0a52f464b1ae5c014debee38cc6a952a0341ac8c2e64af140c4507be5ea810f4",
+      "reader_sha256": "05866f450044e6d9d681ac426f3cd9e7efdb4e2356409c3171bed6c0ce02ea36"
+    },
+    "purification-replay/REPLAY.txt": {
+      "original_sha256": "ef3d6084228df32710b638f52b88280105f439e57f50a7be7b51f3a2172b44d6",
+      "reader_sha256": "260f55a3609a5b75beeaabfda884970d557a2d3007c7c141eaf733c85e2d399f"
+    },
+    "purification-replay/replay.py": {
+      "original_sha256": "7c9de26f4ed3c893c5d6f947f03ec0448e786788a3d82d52e61ebd4d2846c898",
+      "reader_sha256": "3a95b7881802da14ad88839838f09c05f8ca7bd7f58c5ed9bed9d731463e5076"
+    },
+    "q1-analytic/VERIFY.txt": {
+      "original_sha256": "b95dd078d02233fb2706b9e00dad8ff16895043e1483e169d3017dc78478e286",
+      "reader_sha256": "b95dd078d02233fb2706b9e00dad8ff16895043e1483e169d3017dc78478e286"
+    },
+    "q1-analytic/verify_scalar.py": {
+      "original_sha256": "0c278926ffedc04efb2829c380f349adb8d4f1a71182486725a37921ba2a0db9",
+      "reader_sha256": "0c278926ffedc04efb2829c380f349adb8d4f1a71182486725a37921ba2a0db9"
+    },
+    "q1-interval/CERTIFICATE.json": {
+      "original_sha256": "c28446c31a1600f6f6fccb183cad4b270516723f4c2e587f1fb3800f0b6ca2e8",
+      "reader_sha256": "a3bfd257433bf91ba3c2e1ac861f27afe5f74b7eba8b58d507474cd202894674"
+    },
+    "q1-interval/REPLAY.log": {
+      "original_sha256": "096502203bc432d2735291eab5e7d4d5a25cd6dea705c9e140ba7726604e4fb0",
+      "reader_sha256": "d45f9928b952a47312deeba8ad51961d4fe52dc1c45e7e39380aead1089fa6fb"
+    },
+    "q1-interval/replay.py": {
+      "original_sha256": "d4cbf0d87a4d60cb30f3d895d4744104bfe2804ad94709c8c917138f1edb7abf",
+      "reader_sha256": "8d76712323a89a923bee4a8fe592b989c616dbf6ab12735aac18ce1757adce07"
+    }
+  },
+  "original_spec_sha256": "4d3e190b97f8eaf5b8295bf40b66e86a66df72f97999f7831b7fbe1678989525",
+  "reader_spec_sha256": "ed6c9c174f1a9f322a10add3b73f9ffe26abc31f4e3b621250c1fff31874e2c8"
+}

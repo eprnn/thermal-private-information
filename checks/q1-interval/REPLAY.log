@@ -1,0 +1,5 @@
+Locked spec 4d3e190b97f8eaf5b8295bf40b66e86a66df72f97999f7831b7fbe1678989525 | 256-bit Arb/Acb | python-flint 0.9.0
+Visited 7 boxes | 4 certified | 0 unresolved
+Maximum final depth 3
+Continuum certified: S(E)-S(B) > 1/1000 det(rho) nats for mixed inputs.
+Pure inputs attain Ic=0 by Stinespring.
