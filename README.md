@@ -4,6 +4,10 @@ Erno Pirinen · 2 December 2026 · Edition 1.0.0
 
 For a bare qubit generalized amplitude-damping channel at total relaxation 0.49 and bath excitation 0.01, two equiprobable diagonal mixed signals have one-use private information above 0.00212 bits per use against the full Stinespring environment. The maximum forward coherent information over all qubit inputs is zero. The result concerns one channel use, and the regularized quantum capacity remains open here.
 
+![Single-panel comic poster titled "Alice, Bob & Friends: Thermal Private Information": Alice feeds two diagonal mixed signal envelopes (rho_0 and rho_1) into a warm thermal qubit channel (gamma = 0.49, N = 0.01) heated from above by Maxwell's Demon, while Eve inspects the bath wire reading 1-Use Coherent Info = 0 and asks how they share a secret key, Bob holds a golden key showing Private Info > 0.00212 bits/use, and Victor holds a certified checkmark clipboard noting the one-use certification and that regularized quantum capacity remains open.](comic/thermal-private-information.png)
+
+*AI-generated illustration of the result (not part of the paper) — see [Edition v1.0.0](https://github.com/eprnn/thermal-private-information/releases/tag/v1.0.0) and [Zenodo](https://doi.org/10.5281/zenodo.24739903).*
+
 - [Paper PDF](thermal-private-information.pdf)
 - [Source-and-checks archive](thermal-private-information-source-and-checks.zip)
 - [Cite this edition](https://doi.org/10.5281/zenodo.24739903)
