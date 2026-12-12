@@ -6,7 +6,7 @@ This preprint updates the layout, AI contributions and verification statement. I
 
 **Positive one-use private information at zero one-use coherent information in a thermal qubit channel** · v1.0.1
 
-[PDF](editions/v1.0.1/thermal-private-information.pdf) · [Source](editions/v1.0.1/paper-source.zip) · [Changes](editions/v1.0.1/EDITION-NOTES.md) · [GitHub release](https://github.com/eprnn/thermal-private-information/releases/tag/v1.0.1) · [Paper page](https://ernopirinen.com/research/thermal-private-information/)
+[PDF](editions/v1.0.1/thermal-private-information.pdf) · [Source](editions/v1.0.1/paper-source.zip) · [Changes](editions/v1.0.1/EDITION-NOTES.md) · [GitHub release](https://github.com/eprnn/thermal-private-information/releases/tag/v1.0.1) · [Paper page](https://ernopirinen.com/research/thermal-private-information/) · [Zenodo](https://doi.org/10.5281/zenodo.25127708)
 
 ## Research and earlier materials
 
