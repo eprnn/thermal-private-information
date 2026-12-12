@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "To cite the manuscript, use the preferred citation."
+title: "Positive one-use private information at zero one-use coherent information in a thermal qubit channel"
+type: software
+authors:
+  - family-names: Pirinen
+    given-names: Erno
+    orcid: "https://orcid.org/0009-0006-7538-4661"
+version: "1.0.1"
+preferred-citation:
+  type: generic
+  title: "Positive one-use private information at zero one-use coherent information in a thermal qubit channel"
+  authors:
+    - family-names: Pirinen
+      given-names: Erno
+      orcid: "https://orcid.org/0009-0006-7538-4661"
+  version: "1.0.1"

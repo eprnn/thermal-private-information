@@ -1,5 +1,15 @@
 # Positive one-use private information at zero one-use coherent information in a thermal qubit channel
 
+## Revised preprint · 12 December 2026
+
+This preprint updates the layout, AI contributions and verification statement. It has not been peer reviewed.
+
+**Positive one-use private information at zero one-use coherent information in a thermal qubit channel** · v1.0.1
+
+[PDF](editions/v1.0.1/thermal-private-information.pdf) · [Source](editions/v1.0.1/paper-source.zip) · [Changes](editions/v1.0.1/EDITION-NOTES.md) · [GitHub release](https://github.com/eprnn/thermal-private-information/releases/tag/v1.0.1) · [Paper page](https://ernopirinen.com/research/thermal-private-information/)
+
+## Research and earlier materials
+
 Erno Pirinen · 2 December 2026 · Edition 1.0.0
 
 For a bare qubit generalized amplitude-damping channel at total relaxation 0.49 and bath excitation 0.01, two equiprobable diagonal mixed signals have one-use private information above 0.00212 bits per use against the full Stinespring environment. The maximum forward coherent information over all qubit inputs is zero. The result concerns one channel use, and the regularized quantum capacity remains open here.
